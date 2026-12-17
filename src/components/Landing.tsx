@@ -7,6 +7,10 @@ const Landing = ({ children }: PropsWithChildren) => {
       <div className="landing-section" id="landingDiv">
         <div className="landing-container">
           <div className="landing-intro">
+            <div className="landing-status-badge">
+              <span className="status-dot"></span>
+              <span>Physical Implementation Engineer @ Semidynamics • Barcelona</span>
+            </div>
             <h2>Hello! I'm</h2>
             <h1>
               JAYJEET
@@ -19,10 +23,6 @@ const Landing = ({ children }: PropsWithChildren) => {
             <h2 className="landing-info-h2">
               <div className="landing-h2-1">Engineer</div>
               <div className="landing-h2-2">Specialist</div>
-            </h2>
-            <h2>
-              <div className="landing-h2-info">Specialist</div>
-              <div className="landing-h2-info-1">Engineer</div>
             </h2>
           </div>
         </div>

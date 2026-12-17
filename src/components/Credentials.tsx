@@ -1,5 +1,17 @@
 import "./styles/Credentials.css";
-import { TbCertificate, TbBook, TbLayersUnion } from "react-icons/tb";
+import { TbCertificate, TbBook, TbLayersUnion, TbSchool, TbCode } from "react-icons/tb";
+import { FaGithub } from "react-icons/fa6";
+
+const education = [
+  {
+    degree: "Bachelor of Technology (B.Tech)",
+    field: "Electronics & Communication Engineering",
+    institution: "Jalpaiguri Government Engineering College (Autonomous)",
+    duration: "2016 – 2020",
+    score: "DGPA: 7.44",
+    desc: "Rigorous coursework in CMOS VLSI Design, Digital Circuit Synthesis, Signals & Systems, and Hardware Modeling with Verilog HDL and Python.",
+  },
+];
 
 const certifications = [
   {
@@ -13,7 +25,7 @@ const certifications = [
     desc: "Deep dive into CMOS logic gates, standard cell layout design, delay modeling, power optimization, and latch/flip-flop design characteristics.",
   },
   {
-    title: "Hardware Modelling with Verilog & Python",
+    title: "Hardware Modelling using Python Core & Advanced Verilog",
     issuer: "Digital Systems Design",
     desc: "RTL modeling of digital architectures using advanced Verilog HDL and Python script-based hardware verification/generation tools.",
   },
@@ -33,19 +45,50 @@ const publications = [
   },
 ];
 
+const openSourceProjects = [
+  {
+    title: "100MHz Phase-Locked Loop (PLL)",
+    role: "Analog / Mixed-Signal Design",
+    tech: "Verilog, SPICE, Mixed-Signal Simulation",
+    repoUrl: "https://github.com/tanjirojs/pll_100mhz",
+    desc: "Full open-source implementation and architectural simulation of a 100MHz PLL, including PFD, charge pump, loop filter, VCO, and frequency divider.",
+  },
+];
+
 const Credentials = () => {
   return (
     <div className="credentials-section section-container" id="credentials">
       <div className="credentials-container">
         <h2>
-          Credentials <span>&</span>
-          <br /> Research
+          Education, <span>Research</span>
+          <br /> & Credentials
         </h2>
 
         <div className="credentials-grid">
-          {/* Certifications Column */}
+          {/* Column 1: Education & Certifications */}
           <div className="credentials-column">
             <h3 className="column-title">
+              <TbSchool className="icon-main" /> Education & Academic
+            </h3>
+            <div className="cards-list">
+              {education.map((edu, index) => (
+                <div className="credential-card" key={index} data-cursor="disable">
+                  <div className="card-header">
+                    <TbSchool className="card-icon" />
+                    <div>
+                      <h4>{edu.degree} — {edu.field}</h4>
+                      <h5>{edu.institution} ({edu.duration})</h5>
+                      <span className="tech-badge" style={{ marginTop: "6px" }}>{edu.score}</span>
+                    </div>
+                  </div>
+                  <div className="details-popup">
+                    <p>{edu.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <h3 className="column-title" style={{ marginTop: "40px" }}>
               <TbCertificate className="icon-main" /> Certifications
             </h3>
             <div className="cards-list">
@@ -66,7 +109,7 @@ const Credentials = () => {
             </div>
           </div>
 
-          {/* Publications Column */}
+          {/* Column 2: Publications & Open Source */}
           <div className="credentials-column">
             <h3 className="column-title">
               <TbBook className="icon-main" /> Publications
@@ -84,6 +127,37 @@ const Credentials = () => {
                   </div>
                   <div className="details-popup">
                     <p>{pub.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <h3 className="column-title" style={{ marginTop: "40px" }}>
+              <TbCode className="icon-main" /> Open-Source Projects
+            </h3>
+            <div className="cards-list">
+              {openSourceProjects.map((proj, index) => (
+                <div className="credential-card" key={index} data-cursor="disable">
+                  <div className="card-header">
+                    <FaGithub className="card-icon" />
+                    <div>
+                      <h4>{proj.title}</h4>
+                      <h5>{proj.role}</h5>
+                      <span className="tech-badge">{proj.tech}</span>
+                    </div>
+                  </div>
+                  <div className="details-popup">
+                    <p>{proj.desc}</p>
+                    <a
+                      href={proj.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-github-link"
+                      style={{ marginTop: "12px", display: "inline-flex" }}
+                      data-cursor="disable"
+                    >
+                      <FaGithub /> View on GitHub
+                    </a>
                   </div>
                 </div>
               ))}

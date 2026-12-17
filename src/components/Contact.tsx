@@ -14,18 +14,31 @@ const Contact = () => {
                 jayjeetsarkarofficially@gmail.com
               </a>
             </p>
+            <h4>Phone & Location</h4>
+            <p>+34 637142663 | Barcelona, Spain</p>
             <h4>Education</h4>
-            <p>B.Tech in Electronics and Communication Engineering (JGEC)</p>
+            <p>B.Tech in ECE — Jalpaiguri Govt. Engg. College (DGPA: 7.44)</p>
           </div>
           <div className="contact-box">
-            <h4>Social</h4>
+            <h4>Social & Code</h4>
             <a
               href="https://linkedin.com/in/jayjeetsarkaroffically"
               target="_blank"
+              rel="noopener noreferrer"
               data-cursor="disable"
               className="contact-social"
             >
               Linkedin <MdArrowOutward />
+            </a>
+            <a
+              href="https://github.com/tanjirojs"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="disable"
+              className="contact-social"
+              style={{ marginTop: "8px", display: "inline-flex" }}
+            >
+              GitHub <MdArrowOutward />
             </a>
           </div>
           <div className="contact-box">

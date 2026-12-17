@@ -111,12 +111,27 @@ export function setCharTimeline(
       tl3
         .fromTo(
           ".character-model",
-          { y: "0%" },
-          { y: "-100%", duration: 4, ease: "none", delay: 1 },
+          { y: "0%", autoAlpha: 1 },
+          { y: "-140%", autoAlpha: 0, duration: 3.5, ease: "power2.inOut" },
           0
         )
         .fromTo(".whatIDO", { y: 0 }, { y: "15%", duration: 2 }, 0)
-        .to(character.rotation, { x: -0.04, duration: 2, delay: 1 }, 0);
+        .to(character.rotation, { x: -0.04, duration: 2, delay: 0.5 }, 0);
+
+      gsap.registerPlugin();
+      const ScrollTrigger = (gsap as any).ScrollTrigger;
+      if (ScrollTrigger) {
+        ScrollTrigger.create({
+          trigger: ".career-section",
+          start: "top 95%",
+          onEnter: () => {
+            gsap.set(".character-model", { autoAlpha: 0, pointerEvents: "none" });
+          },
+          onLeaveBack: () => {
+            gsap.set(".character-model", { pointerEvents: "inherit" });
+          },
+        });
+      }
     }
   } else {
     if (character) {
@@ -172,20 +187,4 @@ export function setAllTimeline() {
       },
       0
     );
-
-  if (window.innerWidth > 1024) {
-    careerTimeline.fromTo(
-      ".career-section",
-      { y: 0 },
-      { y: "20%", duration: 0.5, delay: 0.2 },
-      0
-    );
-  } else {
-    careerTimeline.fromTo(
-      ".career-section",
-      { y: 0 },
-      { y: 0, duration: 0.5, delay: 0.2 },
-      0
-    );
-  }
 }

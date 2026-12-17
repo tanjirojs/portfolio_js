@@ -35,8 +35,8 @@ const Scene = () => {
       });
       renderer.setSize(container.width, container.height);
       
-      // Limit actual pixel scaling to prevent battery/GPU overload on mobile devices with insanely high DPRs (e.g. 3x)
-      const maxDpr = isMobile ? 1.5 : 2; 
+      // Cap DPR to 1.5 to prevent GPU overload on high-DPI/4K displays
+      const maxDpr = 1.5; 
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxDpr));
       
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -112,11 +112,16 @@ const Scene = () => {
         landingDiv.addEventListener("touchstart", onTouchStart);
         landingDiv.addEventListener("touchend", onTouchEnd);
       }
+      
+      // Stop rendering when scrolled past the character sections (into Career and below)
       let isVisible = true;
-      const observer = new IntersectionObserver((entries) => {
-        isVisible = entries[0].isIntersecting;
-      });
-      if (canvasDiv.current) observer.observe(canvasDiv.current);
+      const whatSection = document.querySelector(".whatIDO");
+      const checkVisibility = () => {
+        if (!whatSection) return;
+        const rect = whatSection.getBoundingClientRect();
+        isVisible = rect.bottom > -50;
+      };
+      window.addEventListener("scroll", checkVisibility, { passive: true });
 
       const animate = () => {
         requestAnimationFrame(animate);
@@ -132,6 +137,14 @@ const Scene = () => {
           );
           light.setPointLight(screenLight);
         }
+
+        // Cinematic camera micro-parallax for 3D depth
+        const targetCamX = mouse.x * 0.45;
+        const targetCamY = 13.1 + mouse.y * 0.3;
+        camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetCamX, 0.05);
+        camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetCamY, 0.05);
+        camera.lookAt(0, 11.8, 0);
+
         const delta = clock.getDelta();
         if (mixer) {
           mixer.update(delta);
@@ -140,7 +153,7 @@ const Scene = () => {
       };
       animate();
       return () => {
-        observer.disconnect();
+        window.removeEventListener("scroll", checkVisibility);
         clearTimeout(debounce);
         scene.clear();
         renderer.dispose();

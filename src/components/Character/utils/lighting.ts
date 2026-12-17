@@ -18,6 +18,15 @@ const setLighting = (scene: THREE.Scene) => {
   pointLight.castShadow = true;
   scene.add(pointLight);
 
+  // Subtle cyan rim and violet accent fill for cinematic silicon aesthetics
+  const rimLight = new THREE.DirectionalLight(0x38bdf8, 0);
+  rimLight.position.set(-3, 10, -6);
+  scene.add(rimLight);
+
+  const accentFill = new THREE.PointLight(0x818cf8, 0, 40, 2);
+  accentFill.position.set(-2, 5, 6);
+  scene.add(accentFill);
+
   new RGBELoader()
     .setPath("/models/")
     .load("char_enviorment.hdr?v=2", function (texture) {
@@ -44,6 +53,16 @@ const setLighting = (scene: THREE.Scene) => {
     });
     gsap.to(directionalLight, {
       intensity: 1,
+      duration: duration,
+      ease: ease,
+    });
+    gsap.to(rimLight, {
+      intensity: 0.85,
+      duration: duration,
+      ease: ease,
+    });
+    gsap.to(accentFill, {
+      intensity: 0.6,
       duration: duration,
       ease: ease,
     });

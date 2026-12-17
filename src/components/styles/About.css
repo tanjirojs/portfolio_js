@@ -9,25 +9,123 @@
   width: var(--cWidth);
   margin: auto;
 }
+
 .about-me {
   padding: 50px 0px;
   padding-bottom: 0;
   width: 500px;
   max-width: calc(100% - 15px);
 }
+
 .about-me h3 {
-  font-size: 25px;
+  font-size: 22px;
   text-transform: uppercase;
-  letter-spacing: 7px;
+  letter-spacing: 6px;
   font-weight: 400;
   color: var(--accentColor);
+  margin-bottom: 20px;
 }
 
-.about-me p {
-  font-size: 33px;
-  font-weight: 600;
-  line-height: 36px;
+.about-me p.para {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+  letter-spacing: 0.3px;
+  color: rgba(234, 229, 236, 0.88);
+}
+
+.about-status-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 8px 16px;
+  background: rgba(94, 234, 212, 0.08);
+  border: 1px solid rgba(94, 234, 212, 0.25);
+  border-radius: 8px;
+  font-size: 13px;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+}
+
+.status-badge-mini {
+  display: inline-block;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
   letter-spacing: 1px;
+  color: var(--accentColor);
+  background: rgba(94, 234, 212, 0.18);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.about-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.about-kpi-card {
+  position: relative;
+  background: rgba(10, 18, 30, 0.65);
+  border: 1px solid rgba(94, 234, 212, 0.2);
+  border-radius: 12px;
+  padding: 16px 18px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.about-kpi-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accentColor), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.about-kpi-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(94, 234, 212, 0.5);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), 0 0 16px rgba(94, 234, 212, 0.15);
+  background: rgba(14, 26, 44, 0.85);
+}
+
+.about-kpi-card:hover::before {
+  opacity: 1;
+}
+
+.kpi-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  font-family: "Geist", sans-serif;
+}
+
+.kpi-value span {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accentColor);
+  letter-spacing: 0.5px;
+}
+
+.kpi-label {
+  font-size: 12px;
+  color: rgba(234, 229, 236, 0.7);
+  letter-spacing: 0.3px;
+  margin-top: 6px;
+  line-height: 1.35;
 }
 
 @media only screen and (min-width: 600px) {
@@ -35,16 +133,15 @@
     justify-content: center;
   }
 }
+
 @media only screen and (min-width: 768px) {
   .about-me {
-    width: 500px;
+    width: 580px;
     max-width: calc(100% - 70px);
     transform: translateY(0%);
   }
-  .about-section {
-    opacity: 1;
-  }
 }
+
 @media only screen and (min-width: 1025px) {
   .about-section {
     width: var(--cWidth);
@@ -57,15 +154,32 @@
   .about-me {
     padding: 0px;
     width: 50%;
+    max-width: 650px;
   }
-  .about-me p {
-    font-size: 1.9vw;
-    line-height: 2.3vw;
+  .about-me p.para {
+    font-size: 1.15vw;
+    line-height: 1.7vw;
+  }
+  .kpi-value {
+    font-size: 1.6vw;
+  }
+  .kpi-value span {
+    font-size: 1.0vw;
+  }
+  .kpi-label {
+    font-size: 0.8vw;
   }
 }
+
 @media only screen and (min-width: 1950px) {
-  .about-me p {
-    font-size: 2.5rem;
-    line-height: 2.7rem;
+  .about-me p.para {
+    font-size: 1.35rem;
+    line-height: 2rem;
+  }
+  .kpi-value {
+    font-size: 2rem;
+  }
+  .kpi-label {
+    font-size: 0.95rem;
   }
 }
